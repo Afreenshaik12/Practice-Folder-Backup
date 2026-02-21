@@ -1,0 +1,52 @@
+h1,h3{
+    color:#b92b27;
+}
+#login{
+    background-color: #fff;
+}
+#signup{
+    background-color: #b92b27;font-family: cursive;
+}
+.a{
+    background-color: cornflowerblue;color: rgb(5, 5, 132);
+}
+nav ul li a{
+    background-color: rgb(119, 1, 60); color: hotpink;
+}
+.post a{
+    color: darkseagreen;background-color: darkslategray;
+}
+.a+button{
+    background-color:rgb(69, 193, 193);color: #000;
+}
+span>button{
+    font-family: cursive;
+}
+input[type="text"]{
+    background-color:darksalmon;color:wheat;
+}
+input[type="password"]{
+    background-color:darksalmon;color:wheat;
+}
+/*input[type]{prop:value}*/
+
+div[id="myid"]{
+    color:olive;background-color: wheat;
+}
+/*#myid p{ color:olive;background-color: wheat;}*/
+
+input[type="radio"]:checked+label{
+    color: rgb(39, 225, 39);
+}
+
+input[type="checkbox"]:checked{
+    column-rule: darkslateblue;
+}
+
+h1::first-letter{color: #b92b27;font-family: fantasy;}
+
+#suppose p::first-line{color: blueviolet;}
+
+button:hover{
+    background-color: black;color: white;font-family: sans-serif;
+}

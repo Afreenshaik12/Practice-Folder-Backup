@@ -1,0 +1,121 @@
+#move{
+    background-color: mediumslateblue;
+    height: 100px;
+    width: 100px;
+    border: 2px dashed black;
+    border-radius:15px;
+    margin-top: 10px;
+    transition: margin-top 5s ease-out.2s;
+    margin: 0 auto;
+}
+
+#move:hover{
+    background-color:deeppink;
+    border: 2px dashed #ff0;
+    margin-top: 500px;
+    
+}
+
+#one{
+    background-color: #bb8588;
+    text-align: center;
+    border: 2PX solid BLACK;
+    color:black;
+    height:50px;
+    width: 200px;
+    transform: rotate(45deg);
+    margin: 0 auto;
+}
+    
+
+#two{
+    background-color: #D8A48F;
+    text-align: center;
+    border: 2PX solid BLACK;
+    color:black;height:50px;
+    width: 200px;
+transform:scale(0.5);
+margin: 0 auto;}
+
+#three{
+    background-color: #EFEBCE;
+    text-align: center;
+    border: 2PX solid BLACK;
+    color:black;height:50px;
+    width: 200px;
+    margin: 0 auto;
+    transform: skew(30deg);
+}
+
+#four{
+    background-color: #D6CE93;
+    text-align: center; 
+    border: 2PX solid BLACK;
+    color:black;height:50px;
+    width: 200px;
+    margin: 0 auto;
+
+}
+
+#five{
+    background-color:#A3A380;
+    text-align: center;
+    border: 2PX solid BLACK;
+    color:black;height:50px;
+    width: 200px;
+    margin: 0 auto;
+    transform:translate(100px,100px);
+}
+
+#shadow{
+    background-color: #ce658d;
+    border:2px solid black;
+    box-shadow: 10px 10px 20px black;
+    margin: 0 auto;
+    height: 100px;
+    width: 200px;
+}
+
+#shadow:hover{
+    background-color: teal;
+    transform:skew(-30deg);
+    border-radius:50px 0px 50px 0px ;
+
+}
+
+#image{
+    background-color: rgb(239, 97, 45);
+    height:400px;
+    width: 600px;
+    margin:30px auto;
+    background-image: url("japtemple.avif");
+    background-size:cover;
+    color: black;
+}
+
+.card{
+    height: 300px;
+    width: 300px;
+    border: 2px solid black;
+    box-shadow: 4px 4px 8px black;
+    display: inline-block;
+    margin: 10px;
+    border-radius: 10px;
+    transition :2px;
+}
+
+img{width: 100%;}
+
+.prof{
+    padding: 0px 2px 2px;
+}
+
+img{
+    width: 100%;
+    border-radius: 10px;
+}
+
+.card:hover {
+    box-shadow: opx 8px 16px black;
+
+}

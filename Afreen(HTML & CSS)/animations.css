@@ -1,0 +1,79 @@
+.box{
+    height: 300px;
+    width: 300px;
+    text-align: center;
+    background-color: #adc178;
+    animation-name: fontanimations;
+    animation-duration: 2s;
+    animation-timing-function: ease-in;
+    animation-delay: 0s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+
+    /*animation: name duration timing-function delay iteration direction(shorthand)*/
+    
+}
+
+@keyframes fontanimations {
+    from{
+        font-size: 20px;
+        background-color: #adc178;
+        
+        
+    }
+    to{
+        font-size:50 px;
+        background-color: #344e41;
+        font-family: cursive;
+        box-shadow: 2px 2px 8px #fb8b24;
+        border-radius: 50%;
+    }
+}
+
+.boss{
+    height: 200px;
+    width: 200px;
+    animation:colors 5s ease-in-out 0.5s infinite alternate;
+    
+}
+
+@keyframes colors{
+    0%{background-color:wheat}
+    20%{background-color:#73d2de}
+    40%{background-color:#218380}
+    60%{background-color:#8f2d56}
+    80%{background-color:#d81159}
+    100%{background-color:#ffbc42}
+    
+}
+
+h2{
+    background-color: aquamarine;
+    border: 2px solid rgb(14, 101, 72);
+}
+
+/*@media(width:400px){
+    h2{background-color: #fb8b24;}
+}*/
+
+@media(min-width:400px)and(max-width:600px)
+{
+    h2{
+        background-color: cadetblue;
+        color: burlywood;
+        font-family: cursive;
+    }
+}
+
+h3{
+    height: 100px;
+    background-color: aqua;
+    border: 2px double black;
+    color:black;
+}
+
+@media(orientation: landscape)
+{
+    h3{background-color: blueviolet;
+    height: 200px;}
+}

@@ -1,0 +1,25 @@
+div{
+    height:200px;width: 400px;background-color: pink;
+    border-width: 6px;border-style: solid;border-color: black;
+    border-top-color:olivedrab;border-top-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+    padding:25px;margin:50px;}
+
+/*div{border:6px black solid} this is most frequently used method and can be given in any order*/
+
+h1{border: 4px dashed cornflowerblue;
+     border-left-color:rgb(203, 13, 44);
+     border-right-color:rgb(203,13,44);
+    text-align: center;}
+
+button{
+    background-color: rgb(241, 192, 101);color: midnightblue;
+    border:4px midnightblue solid;
+    border-radius:25px;
+    padding:  0px 50px 0px 50px ;}
+    
+
+button:hover{color: black;background-color: white;}
+button:active{background-color: midnightblue;color: wheat;}
+
+div:hover{ background-color: rgb(171, 197, 246);color:black}

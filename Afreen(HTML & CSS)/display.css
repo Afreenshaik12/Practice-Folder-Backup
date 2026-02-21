@@ -1,0 +1,52 @@
+/*h2{display:inline;}
+
+span{border:2px solid black;
+    height: 100px;width:200px;*/
+    /*padding:50px;*//*while padding or margin in span there will no kind of overlap whereas in top and bottom there will be an overlap*/
+   /* margin:50px;} */
+
+/*the same elements behave differently with inline and block*/
+
+/*div{border:2px solid black;
+    height: 50px;width:50px;
+    padding:50px;
+    margin:50px; }*/   
+
+#inline{height: 200px;width: 200px;background-color: greenyellow;
+border: 2px solid black;
+margin:5px;display:inline;
+display:inline-block;
+}
+
+/*#inline{display:none;}-this will hide any element that has been selected*/
+
+#outer{
+    height:400px;width:400px;background-color: aquamarine;
+    margin: 20px;
+    display:block;
+
+}
+
+#inner{height:50px;width:50px;background-color: darkslategrey;
+    margin:50%;display:block;
+       
+}
+
+#hard{
+    height:300px;width:300px;background-color:lightslategrey ;
+    font-size:10px;}
+
+#soft{ height:50px;width:50px;background-color: rgb(86, 86, 247);
+font-size:2em;/*this 2em =2*10px given in hard*/
+padding:2em;/*this padding will be two times the font-size given in soft(padding=40px)*/}
+
+button{
+    background-color: blueviolet;
+    border:2px double goldenrod;
+    font-size:100px;
+    padding-left:2em;
+    padding-right:2em;}
+
+
+
+

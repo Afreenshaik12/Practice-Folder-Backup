@@ -1,0 +1,7 @@
+div{background-color: lightcoral;}
+
+input{ background-color: inherit;}
+/* labels and other elements like para headings will inherit automatically but elements like button or input boxes will not inherit in that cases we will have to give the below command */
+
+label{background-color: inherit;}
+button{background-color: inherit;}

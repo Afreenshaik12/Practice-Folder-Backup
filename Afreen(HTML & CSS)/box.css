@@ -1,0 +1,49 @@
+#box1{
+    width: 100px;
+    height: 100px;
+    background-color: cornflowerblue;
+    transition: 2s ease-in 0.3s;
+}
+
+#box1:hover{
+    width: 600px;
+}
+
+#box2{
+    height: 100px;
+    width: 100px;
+    background-color:aquamarine;
+    position:relative;
+    transform: rotate(90deg);
+}
+
+#box3{
+    height: 100px;
+    width: 100px;
+    background-color:#f86f71;
+    transform: skewX(-20deg);
+}
+
+#box4{
+    width: 100px;
+    height: 100px;
+    background-color:#A53860 ;
+    box-shadow: 2px 2px 5px black;
+}
+
+#myPic{
+    width: 200px;
+    height: 200px;
+    background-color: pink;
+    background-image: url(abstract.avif);
+    background-size: cover;
+    opacity: 50%;
+}
+
+#myPic:hover{
+    opacity: 100%;
+    box-shadow: 5px 5px 8px #e23f47;
+}
+
+img{
+    width:100%;}

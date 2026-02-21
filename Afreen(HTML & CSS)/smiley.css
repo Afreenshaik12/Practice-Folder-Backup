@@ -1,0 +1,60 @@
+.face{
+    background-color: orange;
+    height: 400px;
+    width: 400px ;
+    border-radius: 50%;
+}
+
+.eyesl{
+    background-color: black;
+    height: 60px;
+    width: 60px;
+    border-radius: 50%;
+    display: inline-block;
+    position: absolute;
+    top: 100px;
+    left: 110px;
+}
+
+.mouth{
+    width:200px ;
+    height: 75px;
+    background-color: rgb(197, 4, 68);
+    border-radius: 0px 0px 100px 100px;
+    position: absolute;
+    top:250px;
+    left:110px;
+}
+
+.eyesr{
+    background-color: black;
+    height: 60px;
+    width: 60px;
+    border-radius: 50%;
+    display: inline-block;
+    position: absolute;
+    top: 100px;
+    left: 240px;
+}
+
+.teeth1{
+    background-color: white;
+    height:37.5px;
+    width: 50px;
+    border-radius:  0px 0px 15px 15px;
+    position: absolute;
+    top: 250px;
+    left: 160px;
+}
+
+.teeth2{
+    background-color: white;
+    height:37.5px;
+    width: 50px;
+    border-radius:  0px 0px 15px 15px;
+    position: absolute;
+    top: 250px;
+    left: 210px;
+}
+
+

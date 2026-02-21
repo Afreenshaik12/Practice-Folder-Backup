@@ -1,0 +1,44 @@
+h2{
+    color: rgb(208, 139, 10);
+}
+
+span{
+    color: rgb(154, 102, 5);
+}
+
+#pets{
+    
+    display: flex;  
+    justify-content: space-evenly;
+    
+}
+
+.card{
+    /*height: 500px;height should not be given or else the content which is exceeding the height will not fit.
+    try it yourself.*/
+    width : 300px;
+    border: 2px solid black;
+    border-radius: 15px;
+    padding:10px;
+    margin: 10px;
+}
+
+img{
+    width: 100%;
+    border-radius: 25px;    
+}
+
+h4{
+    text-align: right;
+    color: #3c787e;
+}
+
+@media(max-width:500px )
+{
+    #pets{
+        flex-wrap: wrap;
+    }
+}
+
+
+

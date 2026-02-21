@@ -1,0 +1,35 @@
+#main{
+    color: blue;
+}
+
+*{
+    text-align: center;
+}
+
+h1,div h5{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+.hard{color:yellow;background-color: cornflowerblue;
+
+}
+
+div button{
+    background-color: purple;color: azures;
+}
+
+input[type="checkbox"]:hover+label{color: #A10202;}
+
+input[type="checkbox"]:checked+label{color:green}
+
+button:hover{
+    color:blue;background-color: yellow;
+}
+button:active{background-color: blueviolet; color: white;}
+p:nth-of-type(2n+1){color:white;}
+
+h1::first-letter{color: red;}
+
+
+     
+

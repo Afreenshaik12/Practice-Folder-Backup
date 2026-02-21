@@ -1,0 +1,41 @@
+#inner{
+    height: 200px;
+    width: 200px;
+    background-color:rgb(255,169,0,0.78);/*if alpha value is zero,heading is not dissappearing*/
+}
+
+#outer{
+    background-color: rgba(139, 226, 174, 0.45);/*but if opacity is 0 then elements inside them will alos dissappear*/
+    opacity:0.9}
+
+#transition{
+    background-color: indianred;
+    height: 200px;
+    width: 200px;}
+    
+    
+#transition:hover{
+    background-color: darkslateblue;
+    border-radius: 50%;
+    transition-duration:1s;/*transition also works*/
+    
+    transition-timing-function:steps(6,end);}
+
+#another{background-color:deeppink;
+height:200px;
+width: 200px;
+margin:0 auto;}
+
+#another:hover{
+    background-color:deepskyblue;
+    margin-top:px;
+    transition-duration:4s;
+    margin-top: 1000px;
+    
+}
+
+
+
+
+
+

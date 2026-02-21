@@ -1,0 +1,8 @@
+/*this is how we write a comment in html*/
+.box{
+    height: 100px;
+    width: 100px;
+    background-color: wheat;
+    border: 2px rgb(105, 18, 8) solid;
+    color: red;
+}

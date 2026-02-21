@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Dennis">
+    <meta name="description" content="Expense Tracker Application">
+    <title>Expense Tracker</title>
+    <link href="vendor/bootstrap/css/bootstrap.css" rel="stylesheet">
+    <link href="vendor/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body>
+    <nav class = "navbar navbar-expand-lg navbar-light bg-light">
+        <div class = "container-fluid">
+            <a href = "#" class = "navbar-brand">
+                <img src = "images/pay.png" class = "img-fluid" alt="logo" width="35"></img>
+            </a>
+            <!-- <button typt="button" class="navbar-toggle" data-bs-toggle="collapse" data-bs-target="navbar">
+                <li class="bi-bi-list"></li>
+            </button> -->
+            <div class="collapse navbar-collapse" id="navbar">
+                <div class="navbar-nav ms-auto">
+                    Home
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="container mt-5">
+            <div class="float-end">
+                <button type="button" class="btn btn-outline-primary" onclick="showExpenseModal()">Add Expense</button>
+            </div>
+            <div class="float-start">
+                <label class="text-success"><b>Total Spent</b></label>
+                <b>1500</b>
+            </div>
+            
+        </div>
+    <div class="container py-5 px-5">
+        <div class="d-flex justify-content-center">
+            <div class="col-sm-12 col-md-12 col-lg-12">
+                <div class="card">
+                    <div class="card-body">
+                        <table class="table">
+                            <thead class="text-center">
+                                <th>#</th>
+                                <th>Description</th>
+                                <th>Date</th>
+                                <th>Spent Amount</th>
+                                <th>Action</th>
+                            </thead>
+                            <tbody id="expenseTableBody">
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="text-center mt-3">
+        <button class="btn btn-success" onclick="calculateTotal()">Calculate Total</button>
+    </div>
+    <div class="modal fade" id="addExpenseModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"aria-labelledby="addExpenseModalLabel" aria-hidden="true">
+        <form id="addExpenseForm">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="addExpenseModalLabel">Add Expense</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-1">
+                            <label for="addExpenseDescription" class="form-label">description</label>
+                            <textarea class="form-control" id="addExpenseDescription" name="addExpenseDescription" rows="3" placeholder="Add your Expense Description"></textarea>
+                        </div>
+                        <div class="mb-1">
+                            <label for="addExpenseExpenditureDate" class="form-label">Expenditure Date</label>
+                            <input type="date" class="form-control" id="addExpenseExpenditureDate" name="addExpenseExpenditureDate" rows="3" placeholder="Add your Expenditure Date">
+                        </div>
+                        <div class="mb-1">
+                            <label for="addExpenseSpentAmount" class="form-label">Spent amount</label>
+                            <input type="number" class="form-control" id="addExpenseSpentAmount" name="addExpenseSpentAmount" rows="3" placeholder="Add your Spent Amount">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-primary" onclick="saveExpense()">Add Expense</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <script src="vendor/jquery/jquery.js"></script>
+    <script src="vendor/popper/popper.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.js"></script>
+    <script>
+        function showExpenseModal(){
+            var myModal = new bootstrap.Modal(document.getElementById('addExpenseModal'));
+            myModal.show();
+        }
+
+        function saveExpense(){
+
+            let description = document.getElementById("addExpenseDescription").value;
+            let date = document.getElementById("addExpenseExpenditureDate").value;
+            let amount = document.getElementById("addExpenseSpentAmount").value;
+
+        let expense = {
+            description: description,
+            date: date,
+            amount: parseFloat(amount)
+        };
+
+        // Get existing data from localStorage
+        let storageObject = localStorage.getItem("expenseStorage");
+        let storageObjectArr = storageObject ? JSON.parse(storageObject) : [];
+
+        // Add new expense
+        storageObjectArr.push(expense);
+
+        // Save back to localStorage
+        localStorage.setItem("expenseStorage", JSON.stringify(storageObjectArr));
+
+        // Reset form
+        document.getElementById("addExpenseForm").reset();
+
+        // Hide modal
+        var myModal = bootstrap.Modal.getInstance(document.getElementById('addExpenseModal'));
+        myModal.hide();
+
+        // 🔥 Refresh table immediately
+        createtableFromJSON();
+}
+
+        function createtableFromJSON(){
+
+            let storageObject = localStorage.getItem('expenseStorage');
+            let storageObjectArr = storageObject ? JSON.parse(storageObject) : [];
+
+            let html = "";
+            let total = 0;
+
+            for(let i = 0; i < storageObjectArr.length; i++){
+
+                total += parseFloat(storageObjectArr[i].amount);
+
+                html += '<tr>'
+                     + '<td>' + (i + 1) + '</td>'
+                     + '<td>' + storageObjectArr[i].description + '</td>'
+                     + '<td>' + storageObjectArr[i].date + '</td>'
+                     + '<td>' + storageObjectArr[i].amount + '</td>'
+                     + '<td><button class="btn btn-danger btn-sm" onclick="deleteExpense(' + i + ')">Delete</button></td>'
+                     + '</tr>';
+            }
+
+            document.getElementById("expenseTableBody").innerHTML = html;
+
+            // update total
+            document.querySelector(".text-success + b").innerText = total;
+        }
+
+        // load table on page load
+        window.onload = function(){
+            createtableFromJSON();
+        }
+
+        function deleteExpense(index){
+
+            let storageObject = localStorage.getItem("expenseStorage");
+            let storageObjectArr = storageObject ? JSON.parse(storageObject) : [];
+
+            // Remove item at given index
+            storageObjectArr.splice(index, 1);
+
+                // Save updated array
+            localStorage.setItem("expenseStorage", JSON.stringify(storageObjectArr));
+
+            // Refresh table
+            createtableFromJSON();
+        }
+
+        function calculateTotal(){
+
+            let storageObject = localStorage.getItem('expenseStorage');
+            let storageObjectArr = storageObject ? JSON.parse(storageObject) : [];
+
+            let total = 0;
+
+            for(let i = 0; i < storageObjectArr.length; i++){
+            total += parseFloat(storageObjectArr[i].amount) || 0;
+        }
+
+        alert("Total Expense: " + total);
+}
+    </script>
+</body>
+</html>
+

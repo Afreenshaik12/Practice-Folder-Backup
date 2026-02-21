@@ -1,0 +1,49 @@
+div{
+    height: 100px;
+    width: 100px;
+    background-color:cadetblue;
+    text-align: center;
+    border: 3px solid black;
+    margin:20px;
+    display: inline-block;
+}
+
+#afreen{
+    background-color: salmon;
+    position: static;
+    top: 100px;
+    left: 100px;
+}
+
+#relative{
+    background-color: aquamarine;
+    position: relative;
+    top: 100px;
+    left: 100px;/*it will consider 100px top and bottom from its current position.
+                the space from where it has been shifted will remain as such and
+                anytother divs created will not take it's place */
+}
+
+#absolute{
+    background-color: rgb(229, 173, 101);
+    position: absolute;
+    top: 100px;
+    left:100px;/*it will consider 100px from the top of left side of the entire page.
+                and the space where it has been created will not be saved 
+                and the upcoming div will take it.s place*/
+}
+
+#fixed{
+    background-color:rgb(206, 38, 150);
+    position:fixed;/*make sure u scroll down to see the magic*/
+    top: 200px;
+    left: 100px;
+}
+
+#sticky{
+    background-color:rgb(165, 78, 247);
+    position:sticky;/*make sure u scroll down to see the magic*/
+    top: 200px;
+    left: 100px;
+}
+
